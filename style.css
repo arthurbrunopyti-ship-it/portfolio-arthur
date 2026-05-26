@@ -1,0 +1,532 @@
+:root {
+    --cor-fundo: #0d1117;
+    --cor-card: #161b22;
+    --cor-header-terminal: #21262d;
+    --cor-borda: #30363d;
+    
+    --cor-texto: #c9d1d9;
+    --cor-texto-secundario: #8b949e;
+    --cor-texto-destaque: #ffffff;
+    
+    --neon-ciano: #00f0ff;
+    --neon-verde: #39ff14;
+}
+
+/* ==========================================
+   1. CONFIGURAÇÕES GLOBAIS E RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'JetBrains Mono', 'Courier New', monospace; /* Fonte estilo código atualizada */
+}
+
+body {
+    background-color: var(--cor-fundo); /* Fundo preto profundo/cinza escuro do GitHub */
+    color: var(--cor-texto); /* Texto claro padrão */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.main-container {
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Títulos das seções com efeito tracejado e cor Ciano Neon */
+.section-title {
+    color: var(--neon-ciano); 
+    font-size: 1.5rem;
+    margin: 60px 0 30px 0;
+    border-bottom: 2px dashed var(--cor-borda);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   2. HERO SECTION (HOME - PERFIL E TERMINAL)
+   ========================================== */
+.hero-section {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap; /* Quebra linha no celular */
+    margin-top: 20px;
+}
+
+.profile-card {
+    flex: 1;
+    min-width: 280px;
+    text-align: center;
+}
+
+/* Moldura redonda com brilho Verde Neon para sua foto */
+.avatar-box {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 3px solid var(--neon-verde); 
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+    overflow: hidden;
+}
+
+.avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-card h1 {
+    color: var(--cor-texto-destaque);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.profile-card p {
+    color: var(--neon-ciano);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Estrutura da Janela do Terminal Linux */
+.terminal-window {
+    flex: 1.5;
+    min-width: 320px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terminal-window:hover {
+    border-color: var(--neon-verde);
+    box-shadow: 0 5px 15px rgba(57, 255, 20, 0.15);
+    transform: translateY(-3px);
+}
+
+/* Barra superior com os botões coloridos Mac/Linux */
+.terminal-header {
+    background-color: var(--cor-header-terminal);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.dot-close { background-color: #ff5f56; }
+.dot-minimize { background-color: #ffbd2e; }
+.dot-maximize { background-color: #27c93f; }
+
+.terminal-tab {
+    color: var(--cor-texto-secundario);
+    font-size: 0.8rem;
+    margin-left: 10px;
+}
+
+.terminal-body {
+    padding: 25px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Linha de comando simulando o prompt do Linux */
+.prompt::before {
+    content: "user@dev-arthur:~$ ";
+    color: var(--neon-verde);
+}
+
+.input-cmd {
+    color: var(--cor-texto-destaque);
+    margin-bottom: 15px;
+}
+
+.output-text {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 25px;
+}
+
+/* Cores de destaque dentro do terminal */
+.green { color: var(--neon-verde); }
+.cyan { color: var(--neon-ciano); }
+
+/* Animação do cursor piscando no final do terminal */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 16px;
+    background-color: var(--neon-verde);
+    animation: blinker 1s infinite;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+@keyframes blinker {
+    0%, 49% { background-color: var(--neon-verde); }
+    50%, 100% { background-color: transparent; }
+}
+
+/* ==========================================
+   3. SEÇÃO LINHA DO TEMPO (TRAJETÓRIA)
+   ========================================== */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    margin: 40px auto 60px auto;
+    text-align: left;
+    max-width: 800px;
+}
+
+/* Essa é a linha mestre contínua que vai juntar as bolinhas */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    bottom: 25px;
+    width: 2px;
+    background-color: var(--cor-borda);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+/* Aqui são as bolinhas que ficam em cima da linha mestre */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: var(--cor-fundo);
+    border: 3px solid var(--neon-ciano);
+    border-radius: 50%;
+    left: -30px; /* Se a bolinha sumir ou ficar torta, mude para -25px */
+    top: 5px;
+    box-shadow: 0 0 8px var(--neon-ciano);
+    z-index: 2;
+}
+
+/* Círculo verde neon especial para o emprego atual (FTTH) */
+.timeline-item.current::before {
+    border-color: var(--neon-verde);
+    box-shadow: 0 0 8px var(--neon-verde);
+}
+
+.job-title {
+    color: var(--cor-texto-destaque);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.job-company {
+    color: var(--neon-ciano);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.timeline-item.current .job-company {
+    color: var(--neon-verde);
+}
+
+.job-description {
+    color: var(--cor-texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 800px;
+}
+
+/* Pequenas etiquetas abaixo das profissões */
+.skill-tag {
+    display: inline-block;
+    background-color: rgba(0, 240, 255, 0.1);
+    color: var(--neon-ciano);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.timeline-item.current .skill-tag {
+    background-color: rgba(57, 255, 20, 0.1);
+    color: var(--neon-verde);
+    border: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+/* ==========================================
+   4. SEÇÃO DE PROJETOS (CARD DA SERRALHERIA)
+   ========================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+/* Remove a linha de link azul do card */
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.project-card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 25px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efeito luminoso e subida do card ao passar o mouse */
+.project-card-link:hover .project-card {
+    border-color: var(--neon-verde);
+    box-shadow: 0 5px 15px rgba(57, 255, 20, 0.15);
+    transform: translateY(-3px);
+    cursor: pointer;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.project-icon { font-size: 1.5rem; }
+
+.project-tech {
+    font-size: 0.8rem;
+    color: var(--neon-ciano);
+    background-color: rgba(0, 240, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.project-card h3 {
+    color: var(--cor-texto-destaque);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project-links { display: flex; gap: 10px; }
+
+.project-tag {
+    font-size: 0.75rem;
+    color: var(--cor-texto-secundario);
+    background-color: var(--cor-header-terminal);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* ==========================================
+   5. GRID DE REDES SOCIAIS (3 CARDS PEQUENOS)
+   ========================================== */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais lado a lado */
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.social-card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--cor-texto-destaque);
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-icon { font-size: 1.2rem; }
+
+/* Cores temáticas acendem nas bordas de cada rede no hover */
+.social-card.instagram:hover {
+    border-color: #e1306c;
+    box-shadow: 0 0 12px rgba(225, 48, 108, 0.3);
+    transform: translateY(-2px);
+}
+
+.social-card.linkedin:hover {
+    border-color: #0077b5;
+    box-shadow: 0 0 12px rgba(0, 119, 181, 0.3);
+    transform: translateY(-2px);
+}
+
+.social-card.whatsapp:hover {
+    border-color: #25d366;
+    box-shadow: 0 0 12px rgba(37, 211, 102, 0.3);
+    transform: translateY(-2px);
+}
+/* Controla o tamanho dos logos oficiais dentro dos cards */
+.social-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   6. SEÇÃO DE CONTATO / SITES SOB DEMANDA
+   ========================================== */
+.contact-container {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.contact-container h3 {
+    color: var(--cor-texto-destaque);
+    font-size: 1.4rem;
+    margin-top: 15px;
+}
+
+.contact-text {
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 15px auto 0 auto;
+}
+
+
+/* ==========================================
+   ANIMACAO DE CARREGAMENTO DO TERMINAL
+   ========================================== */
+
+/* Define o tamanho fixo da barra no terminal */
+.progress-container {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--cor-texto-secundario);
+}
+
+.progress-bar {
+    display: inline-block;
+    width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    vertical-align: bottom;
+    color: var(--neon-verde); /* Cor verde neon para o carregamento */
+}
+
+.terminal-window.start-anim .progress-bar {
+    animation: fillBar 3s steps(20) forwards; /* Demora 3 segundos para encher */
+}
+
+/* Cria o efeito dos caracteres aparecendo um por um */
+.progress-bar::before {
+    content: "===================>";
+}
+
+/* Esconde a mensagem de sucesso até que a barra termine */
+.animated-success {
+    display: inline-block;
+    opacity: 0;
+}
+
+.terminal-window.start-anim .animated-success {
+    animation: showSuccess 0.5s ease forwards;
+    animation-delay: 3s; /* Só aparece após os 3 segundos da barra */
+}
+
+/* --- KEYFRAMES (As regras de animação) --- */
+
+/* Faz a largura da barra ir de 0 até o tamanho total dos caracteres */
+@keyframes fillBar {
+    from { width: 0; }
+    to { width: 20ch; } /* Ajustado para ch (caracteres) */
+}
+
+/* Faz o texto de sucesso aparecer suavemente */
+@keyframes showSuccess {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   7. RESPONSIVIDADE (PARA CELULARES)
+   ========================================== */
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .terminal-body {
+        font-size: 0.8rem;
+        padding: 18px;
+    }
+
+    .profile-card h1 {
+        font-size: 1.6rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-item::before {
+        left: -21px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        padding: 25px 20px;
+    }
+
+    .avatar-box {
+        width: 150px;
+        height: 150px;
+    }
+}
